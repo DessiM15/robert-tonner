@@ -427,6 +427,61 @@ body {
     scale(calc(0.72 + var(--rise) * 0.28));
 }
 
+/* --- Scene illustrations --- */
+
+.story .art {
+  width: min(72vw, 20rem);
+  height: auto;
+  margin: 0 auto 1.5rem;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+}
+/* Cream backgrounds melt into the page; night backgrounds melt into the dark. */
+.story .art-light {
+  mix-blend-mode: multiply;
+}
+.story .art-dark {
+  mix-blend-mode: screen;
+}
+.story.is-live .art {
+  width: auto;
+  height: min(36svh, 78vw);
+  margin: 0 0 0.5rem;
+  flex: none;
+  transform: scale(calc(1.1 - var(--in) * 0.1));
+}
+.story .copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.story.is-live .has-art .big {
+  font-size: clamp(1.875rem, 7.4vw, 4.5rem);
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .story.is-live .has-art {
+    flex-direction: row;
+    gap: clamp(1.5rem, 4vw, 4.5rem);
+    padding-inline: clamp(2rem, 6vw, 7rem);
+  }
+  .story.is-live .has-art.flip {
+    flex-direction: row-reverse;
+  }
+  .story.is-live .has-art .art {
+    height: min(74svh, 44vw);
+    margin: 0;
+  }
+  .story.is-live .has-art .copy {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 36rem;
+  }
+  .story.is-live .has-art .traits {
+    justify-content: flex-start;
+  }
+}
+
 /* --- Em's three words --- */
 
 .traits {

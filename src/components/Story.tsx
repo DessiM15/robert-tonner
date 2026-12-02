@@ -167,75 +167,90 @@ export default function Story({ book }: { book: Book }) {
         </div>
 
         {/* II. Sam */}
-        <div className="beat" style={span(BEATS.sam)}>
-          <p className="eyebrow line text-teal">Sam, age twelve</p>
-          <h2 className="big line mt-5" style={delay(0.01)}>
-            Samantha Kelly is barely holding it together.
-          </h2>
-          <p className="small line mt-7" style={delay(0.045)}>
-            Her mom is ill. Her grades are slipping. Her best friend Luca is slowly fading from view.
-          </p>
-          <p className="small line mt-3 font-serif italic" style={delay(0.075)}>
-            Then a gift arrives from her brilliant Great-Aunt Ivy.
-          </p>
+        <div className="beat has-art" style={span(BEATS.sam)}>
+          <Image className="art art-light" src="/books/practically-human/story/sam.jpg" width={1024} height={1024} alt="Sam sitting on the floor beside her school bag and scattered homework, chin on her arms." sizes="(min-width: 768px) 46vw, 72vw" />
+          <div className="copy">
+            <p className="eyebrow line text-teal">Sam, age twelve</p>
+            <h2 className="big line mt-5" style={delay(0.01)}>
+              Samantha Kelly is barely holding it together.
+            </h2>
+            <p className="small line mt-7" style={delay(0.045)}>
+              Her mom is ill. Her grades are slipping. Her best friend Luca is slowly fading from view.
+            </p>
+            <p className="small line mt-3 font-serif italic" style={delay(0.075)}>
+              Then a gift arrives from her brilliant Great-Aunt Ivy.
+            </p>
+          </div>
         </div>
 
         {/* III. Em */}
-        <div className="beat" style={span(BEATS.em)}>
-          <p className="eyebrow line text-teal">Inside the box</p>
-          <h2 className="big line mt-5" style={delay(0.01)}>
-            Em looks like a doll.
-          </h2>
-          <p className="mid line mt-2 font-serif italic" style={delay(0.04)}>
-            She is no ordinary toy.
-          </p>
-          <p className="small line mt-7" style={delay(0.065)}>
-            She is a Bio: living cells and nanomachines, alive, and capable of
-          </p>
-          <p className="traits mt-3" aria-label="curiosity, kindness, and empathy">
-            <span style={delay(0.085)}>curiosity,</span>
-            <span style={delay(0.105)}>kindness,</span>
-            <span style={delay(0.125)}>empathy.</span>
-          </p>
+        <div className="beat has-art flip" style={span(BEATS.em)}>
+          <Image className="art art-light" src="/books/practically-human/story/em.jpg" width={1024} height={1024} alt="Em, a small ornate doll-like figure, standing in an open parcel among tissue paper." sizes="(min-width: 768px) 46vw, 72vw" />
+          <div className="copy">
+            <p className="eyebrow line text-teal">Inside the box</p>
+            <h2 className="big line mt-5" style={delay(0.01)}>
+              Em looks like a doll.
+            </h2>
+            <p className="mid line mt-2 font-serif italic" style={delay(0.04)}>
+              She is no ordinary toy.
+            </p>
+            <p className="small line mt-7" style={delay(0.065)}>
+              She is a Bio: living cells and nanomachines, alive, and capable of
+            </p>
+            <p className="traits mt-3" aria-label="curiosity, kindness, and empathy">
+              <span style={delay(0.085)}>curiosity,</span>
+              <span style={delay(0.105)}>kindness,</span>
+              <span style={delay(0.125)}>empathy.</span>
+            </p>
+          </div>
         </div>
 
         {/* IV. The ban */}
-        <div className="beat" style={span(BEATS.ban)}>
-          <div className="notice">
-            <p className="eyebrow line opacity-70">Prohibited technology</p>
-            <h2 className="line mt-4" style={delay(0.01)}>
-              Bios were outlawed long ago.
-            </h2>
-            <p className="small line mt-4" style={delay(0.035)}>
-              There was a catastrophic incident. Em is not supposed to exist.
+        <div className="beat has-art" style={span(BEATS.ban)}>
+          <Image className="art art-dark" src="/books/practically-human/story/lumatech.jpg" width={1024} height={1024} alt="A tall corporate tower at night with searchlights and drones." sizes="(min-width: 768px) 46vw, 72vw" />
+          <div className="copy">
+            <div className="notice">
+              <p className="eyebrow line opacity-70">Prohibited technology</p>
+              <h2 className="line mt-4" style={delay(0.01)}>
+                Bios were outlawed long ago.
+              </h2>
+              <p className="small line mt-4" style={delay(0.035)}>
+                There was a catastrophic incident. Em is not supposed to exist.
+              </p>
+            </div>
+            <p className="small line mt-8" style={delay(0.06)}>
+              That hasn’t stopped <strong className="font-tech text-[0.85em] tracking-wider text-amber">LumaTech</strong>{" "}
+              from hunting for the secret to their power.
             </p>
           </div>
-          <p className="small line mt-8" style={delay(0.06)}>
-            That hasn’t stopped <strong className="font-tech text-[0.85em] tracking-wider text-amber">LumaTech</strong>{" "}
-            from hunting for the secret to their power.
-          </p>
         </div>
 
         {/* V. The rogue Bio */}
-        <div className="beat" style={span(BEATS.rogue)}>
-          <p className="eyebrow line pulse text-amber">And there is another one</p>
-          <h2 className="big line mt-5" style={delay(0.01)}>
-            A rogue Bio, capable of destroying everything.
-          </h2>
-          <p className="small line mt-7" style={delay(0.05)}>
-            Em might be the only thing standing between it and Sam and Luca.
-          </p>
+        <div className="beat has-art flip" style={span(BEATS.rogue)}>
+          <Image className="art art-dark" src="/books/practically-human/story/rogue.jpg" width={1024} height={1024} alt="A small damaged doll-like figure in a dark laboratory, one eye glowing amber." sizes="(min-width: 768px) 46vw, 72vw" />
+          <div className="copy">
+            <p className="eyebrow line pulse text-amber">And there is another one</p>
+            <h2 className="big line mt-5" style={delay(0.01)}>
+              A rogue Bio, capable of destroying everything.
+            </h2>
+            <p className="small line mt-7" style={delay(0.05)}>
+              Em might be the only thing standing between it and Sam and Luca.
+            </p>
+          </div>
         </div>
 
         {/* VI. The question */}
-        <div className="beat" style={span(BEATS.risk)}>
-          <p className="eyebrow line text-teal">A race against time</p>
-          <h2 className="big line mt-5" style={delay(0.01)}>
-            What would you risk for a little living doll?
-          </h2>
-          <a className="btn btn-solid line mt-8" style={delay(0.04)} href="#buy">
-            Find out how it ends
-          </a>
+        <div className="beat has-art" style={span(BEATS.risk)}>
+          <Image className="art art-light" src="/books/practically-human/story/dawn.jpg" width={1024} height={1024} alt="Sam holding Em against her shoulder, looking toward the sunrise." sizes="(min-width: 768px) 46vw, 72vw" />
+          <div className="copy">
+            <p className="eyebrow line text-teal">A race against time</p>
+            <h2 className="big line mt-5" style={delay(0.01)}>
+              What would you risk for a little living doll?
+            </h2>
+            <a className="btn btn-solid line mt-8" style={delay(0.04)} href="#buy">
+              Find out how it ends
+            </a>
+          </div>
         </div>
 
         <div className="rail eyebrow" aria-hidden>
