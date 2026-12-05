@@ -168,7 +168,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* II. Sam */}
         <div className="beat has-art" style={span(BEATS.sam)}>
-          <Image className="art art-light" src="/books/practically-human/story/sam.jpg" width={1024} height={1024} alt="Sam sitting on the floor beside her school bag and scattered homework, chin on her arms." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-light" src="/books/practically-human/story/sam-v3.jpg" width={1024} height={1024} alt="Sam, in glasses, sitting on the floor beside her school bag, homework and an unrolled scroll phone, chin on her arms." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <p className="eyebrow line text-teal">Sam, age twelve</p>
             <h2 className="big line mt-5" style={delay(0.01)}>
@@ -185,7 +185,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* III. Em */}
         <div className="beat has-art flip" style={span(BEATS.em)}>
-          <Image className="art art-light" src="/books/practically-human/story/em.jpg" width={1024} height={1024} alt="Em, a small ornate doll-like figure, standing in an open parcel among tissue paper." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-light" src="/books/practically-human/story/em-v3.jpg" width={1024} height={1024} alt="Em, a small lifelike doll with long auburn hair, in a tee, shorts and sandals, climbing out of an open parcel with tissue paper trailing from her shoulder." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <p className="eyebrow line text-teal">Inside the box</p>
             <h2 className="big line mt-5" style={delay(0.01)}>
@@ -207,7 +207,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* IV. The ban */}
         <div className="beat has-art" style={span(BEATS.ban)}>
-          <Image className="art art-dark" src="/books/practically-human/story/lumatech.jpg" width={1024} height={1024} alt="A tall corporate tower at night with searchlights and drones." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-dark" src="/books/practically-human/story/lumatech-v2.jpg" width={1024} height={1024} alt="The LumaTech tower at night, its name lit across the facade, with searchlights and drones." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <div className="notice">
               <p className="eyebrow line opacity-70">Prohibited technology</p>
@@ -227,7 +227,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* V. The rogue Bio */}
         <div className="beat has-art flip" style={span(BEATS.rogue)}>
-          <Image className="art art-dark" src="/books/practically-human/story/rogue.jpg" width={1024} height={1024} alt="A small damaged doll-like figure in a dark laboratory, one eye glowing amber." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-dark" src="/books/practically-human/story/rogue-v3.jpg" width={1024} height={1024} alt="A tall man in a long black coat, seen from behind in a dark laboratory, his head turned slightly to show a trace of his profile." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <p className="eyebrow line pulse text-amber">And there is another one</p>
             <h2 className="big line mt-5" style={delay(0.01)}>
@@ -241,7 +241,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* VI. The question */}
         <div className="beat has-art" style={span(BEATS.risk)}>
-          <Image className="art art-light" src="/books/practically-human/story/dawn.jpg" width={1024} height={1024} alt="Sam holding Em against her shoulder, looking toward the sunrise." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-light" src="/books/practically-human/story/dawn-v2.jpg" width={1024} height={1024} alt="Sam holding Em against her shoulder, looking toward the sunrise." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <p className="eyebrow line text-teal">A race against time</p>
             <h2 className="big line mt-5" style={delay(0.01)}>
