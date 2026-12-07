@@ -185,7 +185,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* III. Em */}
         <div className="beat has-art flip" style={span(BEATS.em)}>
-          <Image className="art art-light" src="/books/practically-human/story/em-v3.jpg" width={1024} height={1024} alt="Em, a small lifelike doll with long auburn hair, in a tee, shorts and sandals, climbing out of an open parcel with tissue paper trailing from her shoulder." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-light" src="/books/practically-human/story/em-v7.jpg" width={1024} height={1024} alt="Em, a small lifelike jointed doll with long auburn hair, in a tee, shorts and sandals, being lifted by two hands in grey knit sleeves out of a gift box lined with tissue paper." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <p className="eyebrow line text-teal">Inside the box</p>
             <h2 className="big line mt-5" style={delay(0.01)}>
@@ -227,7 +227,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* V. The rogue Bio */}
         <div className="beat has-art flip" style={span(BEATS.rogue)}>
-          <Image className="art art-dark" src="/books/practically-human/story/rogue-v3.jpg" width={1024} height={1024} alt="A tall man in a long black coat, seen from behind in a dark laboratory, his head turned slightly to show a trace of his profile." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-dark" src="/books/practically-human/story/rogue-v4.jpg" width={1024} height={1024} alt="A tall man in a long black coat, seen from behind in a dim glass-walled laboratory, his head turned slightly to show a trace of his profile." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <p className="eyebrow line pulse text-amber">And there is another one</p>
             <h2 className="big line mt-5" style={delay(0.01)}>
@@ -241,7 +241,7 @@ export default function Story({ book }: { book: Book }) {
 
         {/* VI. The question */}
         <div className="beat has-art" style={span(BEATS.risk)}>
-          <Image className="art art-light" src="/books/practically-human/story/dawn-v2.jpg" width={1024} height={1024} alt="Sam holding Em against her shoulder, looking toward the sunrise." sizes="(min-width: 768px) 46vw, 72vw" />
+          <Image className="art art-light" src="/books/practically-human/story/dawn-v5.jpg" width={1024} height={1024} alt="Sam hugging Em to her chest with both arms, looking toward the sunrise." sizes="(min-width: 768px) 46vw, 72vw" />
           <div className="copy">
             <p className="eyebrow line text-teal">A race against time</p>
             <h2 className="big line mt-5" style={delay(0.01)}>
