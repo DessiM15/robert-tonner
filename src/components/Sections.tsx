@@ -23,7 +23,9 @@ export function Readers({ book, full = false }: { book: Book; full?: boolean }) 
             {lead.name} · {lead.source}
           </figcaption>
         </figure>
-        <div className="mt-14 grid gap-8 border-t border-ink/15 pt-10 md:grid-cols-3 md:gap-12">
+        <div
+          className={`mt-14 grid gap-8 border-t border-ink/15 pt-10 md:gap-12 ${rest.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}
+        >
           {rest.map((review, i) => (
             <figure key={review.name} className="reveal" style={delay(0.1 * i)}>
               <blockquote className="font-serif text-xl leading-snug">“{review.quote}”</blockquote>

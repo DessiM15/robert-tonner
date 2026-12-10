@@ -102,8 +102,8 @@ export const books: Book[] = [
         links: [{ retailer: "Amazon", url: "https://www.amazon.com/dp/B0HN2S1K8N" }],
       },
     ],
-    // Goodreads reviews are quoted as posted. Joe C. and Lisa G. wrote to Robert directly
-    // and agreed to be quoted; they are credited by first name and initial on purpose.
+    // Only reviews we have explicit permission to quote. Joe C. and Lisa G. wrote to Robert
+    // directly; they are credited by first name and initial on purpose.
     reviews: [
       {
         quote: "Instead of the tired theme of the ‘bad doll,’ we get a doll who is a heroine!",
@@ -126,27 +126,12 @@ export const books: Book[] = [
         ],
       },
       {
-        quote: "A heartwarming and action packed upper middle grade adventure!",
-        name: "Dakota Bri",
-        source: "Goodreads",
-      },
-      {
         quote: "I recommend reading the book with a friend and sharing notes.",
         name: "Lisa G.",
         source: "Letter to Robert",
         full: [
           "I recommend reading the book with a friend and sharing notes. It was a very enjoyable book. Positive, good prevails. I am looking forward to the next book in the series. I bought an extra copy in the hardback edition to keep in my library.",
         ],
-      },
-      {
-        quote: "A great book for both adolescents and adults.",
-        name: "Linda Perry, retired middle school teacher",
-        source: "Goodreads",
-      },
-      {
-        quote: "Strong themes of friendship, self discovery, and standing up for what is right.",
-        name: "Alison Sprague",
-        source: "Goodreads",
       },
     ],
     shelves: [
