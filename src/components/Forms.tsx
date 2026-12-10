@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { contact, subscribe, type FormState } from "@/app/actions";
 
 const idle: FormState = { status: "idle", message: "" };
@@ -19,8 +19,21 @@ const Trap = () => (
   <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute left-[-9999px]" />
 );
 
+/** Adds how long the form has been open to what is sent, which the server uses to tell people from scripts. */
+function useTimed(action: (data: FormData) => void) {
+  const opened = useRef(0);
+  useEffect(() => {
+    opened.current = Date.now();
+  }, []);
+  return (data: FormData) => {
+    data.set("elapsed", String(Date.now() - opened.current));
+    action(data);
+  };
+}
+
 export function NewsletterForm() {
-  const [state, action, pending] = useActionState(subscribe, idle);
+  const [state, send, pending] = useActionState(subscribe, idle);
+  const action = useTimed(send);
   if (state.status === "sent") return <p className="font-serif text-2xl text-amber">{state.message}</p>;
   return (
     <form action={action} className="relative w-full max-w-md">
@@ -51,7 +64,8 @@ const field =
   "min-h-12 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 text-base text-ink placeholder:text-ink/35 focus:border-teal focus:outline-none";
 
 export function ContactForm() {
-  const [state, action, pending] = useActionState(contact, idle);
+  const [state, send, pending] = useActionState(contact, idle);
+  const action = useTimed(send);
   if (state.status === "sent")
     return (
       <p role="status" className="rounded-2xl bg-paper p-8 font-serif text-2xl leading-snug">
@@ -64,7 +78,7 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-semibold">
           Your name
-          <input name="name" required autoComplete="name" className={field} />
+          <input name="name" required maxLength={100} autoComplete="name" className={field} />
         </label>
         <label className="grid gap-2 text-sm font-semibold">
           Email
@@ -83,7 +97,7 @@ export function ContactForm() {
       </label>
       <label className="grid gap-2 text-sm font-semibold">
         Message
-        <textarea name="message" required rows={6} className={field} />
+        <textarea name="message" required maxLength={5000} rows={6} className={field} />
       </label>
       <div>
         <button type="submit" disabled={pending} className="btn btn-solid disabled:opacity-60">
