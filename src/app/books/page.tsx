@@ -5,6 +5,7 @@ import { books } from "@/content/books";
 import { Newsletter, PageIntro } from "@/components/Sections";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/books" },
   title: "Books",
   description: "Every book by Robert Tonner, starting with Practically Human, book one of the Bio-Core Chronicles.",
 };

@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/Sections";
 import { featuredBook } from "@/content/books";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/why-i-wrote-it" },
   title: "Why I Wrote It",
   description:
     "Robert Tonner on killer-doll movies, thirty years of doll design, and the ten years it took to write Practically Human.",

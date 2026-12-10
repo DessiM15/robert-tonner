@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import BuyPanel from "@/components/BuyPanel";
 import { PageIntro, Readers } from "@/components/Sections";
 import { books, getBook } from "@/content/books";
+import { site } from "@/content/site";
 
 export function generateStaticParams() {
   return books.map((book) => ({ slug: book.slug }));
@@ -14,7 +15,14 @@ export async function generateMetadata({ params }: PageProps<"/books/[slug]">): 
   return {
     title: book.title,
     description: book.tagline,
-    openGraph: { title: `${book.title} by Robert Tonner`, description: book.tagline, images: [book.cover.src] },
+    alternates: { canonical: `/books/${book.slug}` },
+    openGraph: {
+      type: "book",
+      url: `/books/${book.slug}`,
+      title: `${book.title} by Robert Tonner`,
+      description: book.tagline,
+      images: [{ url: book.cover.src, width: book.cover.width, height: book.cover.height, alt: book.cover.alt }],
+    },
   };
 }
 
@@ -31,15 +39,41 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
     ...book.formats.filter((f) => f.isbn).map((f) => [`${f.name} ISBN`, f.isbn!]),
   ];
 
+  const url = `${site.url}/books/${book.slug}`;
+  const author = { "@type": "Person", name: "Robert Tonner", url: `${site.url}/about` };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",
+    "@id": url,
+    url,
     name: book.title,
-    author: { "@type": "Person", name: "Robert Tonner" },
-    publisher: book.publisher,
+    author,
+    publisher: { "@type": "Organization", name: book.publisher },
     genre: book.genre,
+    inLanguage: "en",
+    image: `${site.url}${book.cover.src}`,
     description: book.blurb.join(" "),
-    isbn: book.formats[0]?.isbn,
+    ...(book.series && {
+      isPartOf: { "@type": "BookSeries", name: book.series.name },
+      position: book.series.number,
+    }),
+    workExample: book.formats
+      .filter((format) => format.isbn)
+      .map((format) => ({
+        "@type": "Book",
+        isbn: format.isbn!.replaceAll("-", ""),
+        bookFormat: `https://schema.org/${format.name === "Kindle" ? "EBook" : format.name === "Audiobook" ? "AudiobookFormat" : format.name}`,
+        ...(format.pages && { numberOfPages: format.pages }),
+        ...(format.links[0] && { url: format.links[0].url }),
+      })),
+    // Written reviews only. No star ratings are claimed, because none were given to us.
+    review: book.reviews.map((review) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: review.name.split(",")[0] },
+      reviewBody: review.full?.join(" ") ?? review.quote,
+      ...(review.date && { datePublished: review.date }),
+      ...(review.source === "Goodreads" && { publisher: { "@type": "Organization", name: "Goodreads" } }),
+    })),
   };
 
   return (
@@ -82,7 +116,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
       </section>
 
       <BuyPanel book={book} />
-      <Readers book={book} />
+      <Readers book={book} full />
     </>
   );
 }

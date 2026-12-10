@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/Sections";
 import { featuredBook } from "@/content/books";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact & Press",
   description: "Get in touch with Robert Tonner about Practically Human, media requests, school visits and book clubs.",
 };

@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/Sections";
 import { featuredBook } from "@/content/books";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Robert",
   description:
     "Robert Tonner trained at Parsons, designed for Bill Blass, founded the Robert Tonner Doll Company in 1991, and is now a novelist.",

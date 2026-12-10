@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     description: featuredBook.tagline,
     images: [{ url: featuredBook.cover.src, width: featuredBook.cover.width, height: featuredBook.cover.height }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

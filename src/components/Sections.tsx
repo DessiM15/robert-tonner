@@ -6,13 +6,15 @@ import { NewsletterForm } from "./Forms";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
 
-export function Readers({ book }: { book: Book }) {
+/** Reader pull-quotes. With `full`, the longer reviews follow in the readers' own words. */
+export function Readers({ book, full = false }: { book: Book; full?: boolean }) {
   if (!book.reviews.length) return null;
   const [lead, ...rest] = book.reviews;
+  const long = full ? book.reviews.filter((review) => review.full) : [];
   return (
     <section className="bg-paper px-6 py-20 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <p className="eyebrow reveal text-teal">What readers are saying</p>
+        <h2 className="eyebrow reveal text-teal">What readers are saying</h2>
         <figure className="reveal mt-8" style={delay(0.08)}>
           <blockquote className="font-serif text-[clamp(1.875rem,5.6vw,4rem)] leading-[1.08] tracking-tight text-balance">
             “{lead.quote}”
@@ -31,6 +33,44 @@ export function Readers({ book }: { book: Book }) {
             </figure>
           ))}
         </div>
+        {long.length > 0 && (
+          <div className="mt-20 md:mt-28">
+            <h3 className="eyebrow reveal text-teal">In their own words</h3>
+            <div className="mt-6 border-t border-ink/15">
+              {long.map((review) => (
+                <article
+                  key={review.name}
+                  className="reveal grid gap-4 border-b border-ink/15 py-10 md:grid-cols-[1fr_2.2fr] md:gap-16 md:py-12"
+                >
+                  <header>
+                    <p className="font-serif text-2xl leading-tight">{review.name}</p>
+                    <p className="mt-1.5 text-sm text-ink/65">
+                      {review.source}
+                      {review.date && (
+                        <>
+                          {" · "}
+                          <time dateTime={review.date}>
+                            {new Date(`${review.date}T12:00:00Z`).toLocaleDateString("en-US", {
+                              year: "numeric",
+                              month: "long",
+                              day: "numeric",
+                              timeZone: "UTC",
+                            })}
+                          </time>
+                        </>
+                      )}
+                    </p>
+                  </header>
+                  <blockquote className="grid gap-4 text-lg leading-relaxed text-ink/80">
+                    {review.full!.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </blockquote>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
