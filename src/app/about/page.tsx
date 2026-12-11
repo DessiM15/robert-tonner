@@ -31,10 +31,10 @@ export default function About() {
           <div className="reveal relative mx-auto h-fit w-[min(78vw,24rem)] md:sticky md:top-28">
             <div aria-hidden className="absolute -inset-3 -rotate-2 border border-teal/50" />
             <Image
-              src="/robert/portrait.webp"
-              width={1122}
-              height={1402}
-              alt="Robert Tonner, in round tortoiseshell glasses and a grey sweater"
+              src="/robert/portrait-v2.webp"
+              width={788}
+              height={984}
+              alt="Robert Tonner, smiling, in round dark-framed glasses, a navy blazer and a cream shirt"
               sizes="(min-width: 768px) 24rem, 78vw"
               className="relative"
               priority

@@ -18,7 +18,7 @@ const jsonLd = {
       name: site.name,
       jobTitle: site.role,
       url: `${site.url}/about`,
-      image: `${site.url}/robert/portrait.webp`,
+      image: `${site.url}/robert/portrait-v2.webp`,
     },
   ],
 };

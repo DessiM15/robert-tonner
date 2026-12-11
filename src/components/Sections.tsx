@@ -107,10 +107,10 @@ export function Maker() {
         <div className="reveal relative mx-auto w-[min(72vw,22rem)]" style={delay(0.12)}>
           <div aria-hidden className="absolute -inset-3 rotate-3 border border-amber/50" />
           <Image
-            src="/robert/portrait.webp"
-            width={1122}
-            height={1402}
-            alt="Robert Tonner, in round tortoiseshell glasses and a grey sweater"
+            src="/robert/portrait-v2.webp"
+            width={788}
+            height={984}
+            alt="Robert Tonner, smiling, in round dark-framed glasses, a navy blazer and a cream shirt"
             sizes="(min-width: 768px) 22rem, 72vw"
             className="relative"
           />

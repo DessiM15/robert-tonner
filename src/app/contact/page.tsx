@@ -49,7 +49,7 @@ export default function Contact() {
               <a href={book.cover.src} download className="btn btn-line !text-sm">
                 Download the cover
               </a>
-              <a href="/robert/portrait.webp" download className="btn btn-line !text-sm">
+              <a href="/robert/portrait-v2.webp" download className="btn btn-line !text-sm">
                 Author photo
               </a>
             </div>

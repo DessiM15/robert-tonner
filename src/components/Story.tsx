@@ -42,6 +42,12 @@ export default function Story({ book }: { book: Book }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     el.classList.add("is-live");
+
+    // Going live makes this section many screens taller, after the browser has already
+    // jumped to a link such as /#buy. Jump again, or the visitor lands mid-story.
+    if (window.location.hash.length > 1) {
+      document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView({ behavior: "instant" });
+    }
     const beats = Array.from(el.querySelectorAll<HTMLElement>(".beat"));
     const windows = Object.values(BEATS);
     let frame = 0;
